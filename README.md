@@ -64,6 +64,7 @@ never commit real passwords or customer data to that file.
 ## Scheduled tasks and AI
 
 - Cron (every minute): `php artisan schedule:run` — runs the daily month-end category check at 07:00.
+- Email in production: Brevo HTTPS API (`MAIL_MAILER=brevo`, `BREVO_API_KEY`), see `deploy/DEPLOY.md`.
 - AI explanations: set `ANTHROPIC_API_KEY` in `.env` (model: `ANTHROPIC_MODEL`, default `claude-opus-5-5`), then turn on "AI explanations" in the workspace Settings. Without a key, alerts still work with standard wording.
 
 ## Tests

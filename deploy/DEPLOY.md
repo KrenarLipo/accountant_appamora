@@ -58,7 +58,16 @@ folder's `index.php` with `deploy/public_html-index.php` and check the `$app` pa
 File Manager → `accountant-app/.env` → **Edit** (enable "Show Hidden Files" in Settings if you can't see it):
 
 - `DB_PASSWORD` — the database user's password.
-- `MAIL_*` — your appamora.com mailbox (the file lists the right host for cPanel, GoDaddy and Microsoft 365 mail).
+- Email — GoDaddy shared hosting blocks outgoing SMTP ports, so the app sends through Brevo's HTTPS API:
+  ```
+  MAIL_MAILER=brevo
+  BREVO_API_KEY="xkeysib-..."        # Brevo → SMTP & API → API keys, restricted: Transactional email = All
+  MAIL_FROM_ADDRESS="no-reply@accountant.appamora.com"
+  MAIL_FROM_NAME="Accountant by AppAmora"
+  MAIL_REPLY_TO_ADDRESS="klipo90@gmail.com"
+  ```
+  The From domain must be authenticated in Brevo (Domains). Add Brevo's DNS records **manually** in GoDaddy:
+  the automatic setup once removed the `accountant` A record. The current key expires on 2 Dec 2027.
 - `ANTHROPIC_API_KEY` — optional, for AI explanations.
 
 ## 6. HTTPS
