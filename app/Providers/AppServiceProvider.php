@@ -7,10 +7,15 @@ use App\Services\Ai\ClaudeAlertExplainer;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Symfony\Component\HttpClient\HttpClient;
+use Symfony\Component\Mailer\Bridge\Brevo\Transport\BrevoTransportFactory;
+use Symfony\Component\Mailer\Transport\Dsn;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -20,6 +25,7 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(ExplainsAlerts::class, ClaudeAlertExplainer::class);
+        $this->app->bind(HttpClientInterface::class, fn () => HttpClient::create());
     }
 
     /**
@@ -30,6 +36,12 @@ class AppServiceProvider extends ServiceProvider
         Model::preventLazyLoading(! $this->app->isProduction());
 
         URL::forceHttps($this->app->isProduction());
+
+        /*
+         * Brevo's HTTPS API: shared hosting often blocks outgoing SMTP ports, but not port 443.
+         */
+        Mail::extend('brevo', fn (array $config) => (new BrevoTransportFactory(client: $this->app->make(HttpClientInterface::class)))
+            ->create(new Dsn('brevo+api', 'default', $config['key'] ?? null)));
 
         RateLimiter::for('api', fn (Request $request) => Limit::perMinute(120)->by($request->user()?->id ?: $request->ip()));
 
