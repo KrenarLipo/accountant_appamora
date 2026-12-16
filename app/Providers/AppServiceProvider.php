@@ -4,12 +4,14 @@ namespace App\Providers;
 
 use App\Contracts\ExplainsAlerts;
 use App\Services\Ai\ClaudeAlertExplainer;
+use App\Services\LocalizedPages;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpClient\HttpClient;
@@ -36,6 +38,8 @@ class AppServiceProvider extends ServiceProvider
         Model::preventLazyLoading(! $this->app->isProduction());
 
         URL::forceHttps($this->app->isProduction());
+
+        View::share('localizedPages', $this->app->make(LocalizedPages::class));
 
         /*
          * Brevo's HTTPS API: shared hosting often blocks outgoing SMTP ports, but not port 443.

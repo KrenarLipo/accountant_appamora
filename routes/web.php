@@ -14,6 +14,12 @@ Route::get('/features', [PageController::class, 'features'])->name('features');
 Route::get('/pricing', [PageController::class, 'pricing'])->name('pricing');
 Route::get('/sitemap.xml', [PageController::class, 'sitemap'])->name('sitemap');
 
+Route::prefix('sq')->name('sq.')->middleware('locale:sq')->group(function () {
+    Route::get('/', [PageController::class, 'home'])->name('home');
+    Route::get('/features', [PageController::class, 'features'])->name('features');
+    Route::get('/pricing', [PageController::class, 'pricing'])->name('pricing');
+});
+
 Route::middleware('guest')->group(function () {
     Route::get('/register', [RegisterController::class, 'create'])->name('register');
     Route::post('/register', [RegisterController::class, 'store'])->middleware('throttle:6,1');
