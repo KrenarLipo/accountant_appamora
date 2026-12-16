@@ -6,6 +6,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\CalculatorController;
 use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,10 +15,21 @@ Route::get('/features', [PageController::class, 'features'])->name('features');
 Route::get('/pricing', [PageController::class, 'pricing'])->name('pricing');
 Route::get('/sitemap.xml', [PageController::class, 'sitemap'])->name('sitemap');
 
+Route::get('/calculators', [CalculatorController::class, 'index'])->name('calculators');
+Route::get('/calculators/net-salary', [CalculatorController::class, 'salary'])->name('salary-calculator');
+Route::get('/calculators/loan', [CalculatorController::class, 'loan'])->name('loan-calculator');
+Route::get('/calculators/home-loan', [CalculatorController::class, 'homeLoan'])->name('home-loan-calculator');
+Route::get('/calculators/inflation', [CalculatorController::class, 'inflation'])->name('inflation-calculator');
+
 Route::prefix('sq')->name('sq.')->middleware('locale:sq')->group(function () {
     Route::get('/', [PageController::class, 'home'])->name('home');
     Route::get('/features', [PageController::class, 'features'])->name('features');
     Route::get('/pricing', [PageController::class, 'pricing'])->name('pricing');
+    Route::get('/kalkulatore', [CalculatorController::class, 'index'])->name('calculators');
+    Route::get('/llogarit-pagen-neto', [CalculatorController::class, 'salary'])->name('salary-calculator');
+    Route::get('/kalkulator-kredie', [CalculatorController::class, 'loan'])->name('loan-calculator');
+    Route::get('/kalkulator-kredie-per-shtepi', [CalculatorController::class, 'homeLoan'])->name('home-loan-calculator');
+    Route::get('/kalkulator-inflacioni', [CalculatorController::class, 'inflation'])->name('inflation-calculator');
 });
 
 Route::middleware('guest')->group(function () {

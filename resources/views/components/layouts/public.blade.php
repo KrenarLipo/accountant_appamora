@@ -1,12 +1,13 @@
 @props([
     'title' => null,
+    'fullTitle' => null,
     'description' => null,
     'noindex' => false,
 ])
 
 @php
     $locale = app()->getLocale();
-    $pageTitle = $title ? $title.' · Accountant by AppAmora' : __('Accountant by AppAmora — Know where your money goes');
+    $pageTitle = $fullTitle ?? ($title ? $title.' · Accountant by AppAmora' : __('Accountant by AppAmora — Know where your money goes'));
     $description ??= __('Accountant by AppAmora helps individuals and small businesses track income and expenses, set budgets and get alerts before money problems grow.');
     $alternates = $localizedPages->alternates();
     $locales = \App\Services\LocalizedPages::LOCALES;
@@ -63,6 +64,7 @@
             </a>
             <div class="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex">
                 <a href="{{ $localizedPages->url('features') }}" class="hover:text-ink">{{ __('Features') }}</a>
+                <a href="{{ $localizedPages->url('calculators') }}" class="hover:text-ink">{{ __('Calculators') }}</a>
                 <a href="{{ $localizedPages->url('pricing') }}" class="hover:text-ink">{{ __('Pricing') }}</a>
                 <a href="{{ $localizedPages->url('home') }}#platforms" class="hover:text-ink">{{ __('Platforms') }}</a>
             </div>
@@ -102,6 +104,12 @@
                     <a href="{{ $localizedPages->url('features') }}" class="hover:text-ink">{{ __('Features') }}</a>
                     <a href="{{ $localizedPages->url('pricing') }}" class="hover:text-ink">{{ __('Pricing') }}</a>
                     <a href="{{ $localizedPages->url('home', $locale === 'sq' ? 'en' : 'sq') }}" class="hover:text-ink" lang="{{ $locale === 'sq' ? 'en' : 'sq' }}">{{ $locale === 'sq' ? 'English' : 'Shqip' }}</a>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <a href="{{ $localizedPages->url('calculators') }}" class="hover:text-ink">{{ __('Calculators') }}</a>
+                    <a href="{{ $localizedPages->url('salary-calculator') }}" class="hover:text-ink">{{ __('Net salary') }}</a>
+                    <a href="{{ $localizedPages->url('loan-calculator') }}" class="hover:text-ink">{{ __('Loan') }}</a>
+                    <a href="{{ $localizedPages->url('inflation-calculator') }}" class="hover:text-ink">{{ __('Inflation') }}</a>
                 </div>
                 <div class="flex flex-col gap-2">
                     <a href="{{ route('login') }}" class="hover:text-ink">{{ __('Log in') }}</a>

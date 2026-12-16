@@ -23,7 +23,10 @@ class LocalizedPages
     /**
      * @var list<string>
      */
-    public const PAGES = ['home', 'features', 'pricing'];
+    public const PAGES = [
+        'home', 'features', 'pricing',
+        'calculators', 'salary-calculator', 'loan-calculator', 'home-loan-calculator', 'inflation-calculator',
+    ];
 
     /**
      * URL of a public page in the given language (the current language when omitted).
@@ -33,6 +36,16 @@ class LocalizedPages
         $locale ??= app()->getLocale();
 
         return route($locale === self::DEFAULT_LOCALE ? $page : "{$locale}.{$page}");
+    }
+
+    /**
+     * A number written the way readers of the current language expect (sq: 1.234,5 · en: 1,234.5).
+     */
+    public function number(int|float|string $value, int $decimals = 0): string
+    {
+        $albanian = app()->getLocale() === 'sq';
+
+        return number_format((float) $value, $decimals, $albanian ? ',' : '.', $albanian ? '.' : ',');
     }
 
     /**
