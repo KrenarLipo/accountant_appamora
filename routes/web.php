@@ -7,6 +7,7 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\CalculatorController;
+use App\Http\Controllers\GuideController;
 use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
 
@@ -21,6 +22,10 @@ Route::get('/calculators/loan', [CalculatorController::class, 'loan'])->name('lo
 Route::get('/calculators/home-loan', [CalculatorController::class, 'homeLoan'])->name('home-loan-calculator');
 Route::get('/calculators/inflation', [CalculatorController::class, 'inflation'])->name('inflation-calculator');
 
+Route::get('/guides', [GuideController::class, 'index'])->name('guides');
+Route::get('/guides/budget-template.xlsx', [GuideController::class, 'budgetTemplate'])->name('budget-template');
+Route::get('/guides/{slug}', [GuideController::class, 'show'])->name('guide');
+
 Route::prefix('sq')->name('sq.')->middleware('locale:sq')->group(function () {
     Route::get('/', [PageController::class, 'home'])->name('home');
     Route::get('/features', [PageController::class, 'features'])->name('features');
@@ -30,6 +35,9 @@ Route::prefix('sq')->name('sq.')->middleware('locale:sq')->group(function () {
     Route::get('/kalkulator-kredie', [CalculatorController::class, 'loan'])->name('loan-calculator');
     Route::get('/kalkulator-kredie-per-shtepi', [CalculatorController::class, 'homeLoan'])->name('home-loan-calculator');
     Route::get('/kalkulator-inflacioni', [CalculatorController::class, 'inflation'])->name('inflation-calculator');
+    Route::get('/udhezues', [GuideController::class, 'index'])->name('guides');
+    Route::get('/udhezues/shablloni-i-buxhetit.xlsx', [GuideController::class, 'budgetTemplate'])->name('budget-template');
+    Route::get('/udhezues/{slug}', [GuideController::class, 'show'])->name('guide');
 });
 
 Route::middleware('guest')->group(function () {

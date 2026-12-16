@@ -28,7 +28,7 @@
             <link rel="alternate" hreflang="{{ $locales[$alternateLocale]['hreflang'] }}" href="{{ $alternateUrl }}">
         @endforeach
         @if ($alternates)
-            <link rel="alternate" hreflang="x-default" href="{{ $alternates[\App\Services\LocalizedPages::DEFAULT_LOCALE] }}">
+            <link rel="alternate" hreflang="x-default" href="{{ $alternates[\App\Services\LocalizedPages::DEFAULT_LOCALE] ?? reset($alternates) }}">
         @endif
     @endif
     <meta property="og:type" content="website">
@@ -65,11 +65,12 @@
             <div class="hidden items-center gap-7 text-sm font-medium text-slate-600 md:flex">
                 <a href="{{ $localizedPages->url('features') }}" class="hover:text-ink">{{ __('Features') }}</a>
                 <a href="{{ $localizedPages->url('calculators') }}" class="hover:text-ink">{{ __('Calculators') }}</a>
+                <a href="{{ $localizedPages->url('guides') }}" class="hover:text-ink">{{ __('Guides') }}</a>
                 <a href="{{ $localizedPages->url('pricing') }}" class="hover:text-ink">{{ __('Pricing') }}</a>
                 <a href="{{ $localizedPages->url('home') }}#platforms" class="hover:text-ink">{{ __('Platforms') }}</a>
             </div>
             <div class="flex items-center gap-2 text-sm font-medium">
-                @if ($alternates)
+                @if (count($alternates) > 1)
                     <div class="flex items-center rounded-lg ring-1 ring-slate-200" aria-label="{{ __('Language') }}">
                         @foreach ($alternates as $alternateLocale => $alternateUrl)
                             <a href="{{ $alternateUrl }}" hreflang="{{ $locales[$alternateLocale]['hreflang'] }}" lang="{{ $locales[$alternateLocale]['hreflang'] }}"
@@ -83,7 +84,7 @@
                     <a href="{{ route('app') }}" class="rounded-lg bg-ink px-4 py-2.5 font-semibold text-white hover:bg-ink/90">{{ __('Open app') }}</a>
                 @else
                     <a href="{{ route('login') }}" class="hidden rounded-lg px-3 py-2 hover:text-ink sm:inline">{{ __('Log in') }}</a>
-                    <a href="{{ route('register') }}" class="rounded-lg bg-brand-500 px-4 py-2.5 font-semibold text-ink hover:bg-brand-400">{{ __('Start free') }}</a>
+                    <a href="{{ route('register') }}" class="whitespace-nowrap rounded-lg bg-brand-500 px-4 py-2.5 font-semibold text-ink hover:bg-brand-400">{{ __('Start free') }}</a>
                 @endauth
             </div>
         </nav>
@@ -99,7 +100,7 @@
                 <p class="flex items-center gap-2 font-semibold text-ink"><x-logo-mark :size="24" /> Accountant by AppAmora</p>
                 <p class="mt-2 text-slate-500">{{ __('Management reporting and money organisation for people and small businesses. Not a tax, audit or investment advice service.') }}</p>
             </div>
-            <div class="flex gap-10">
+            <div class="grid grid-cols-2 gap-x-10 gap-y-6 sm:flex sm:gap-10">
                 <div class="flex flex-col gap-2">
                     <a href="{{ $localizedPages->url('features') }}" class="hover:text-ink">{{ __('Features') }}</a>
                     <a href="{{ $localizedPages->url('pricing') }}" class="hover:text-ink">{{ __('Pricing') }}</a>
@@ -110,6 +111,12 @@
                     <a href="{{ $localizedPages->url('salary-calculator') }}" class="hover:text-ink">{{ __('Net salary') }}</a>
                     <a href="{{ $localizedPages->url('loan-calculator') }}" class="hover:text-ink">{{ __('Loan') }}</a>
                     <a href="{{ $localizedPages->url('inflation-calculator') }}" class="hover:text-ink">{{ __('Inflation') }}</a>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <a href="{{ $localizedPages->url('guides') }}" class="hover:text-ink">{{ __('Guides') }}</a>
+                    @foreach (array_slice(app(\App\Services\Guides::class)->all(), 0, 3, true) as $footerGuideKey => $footerGuide)
+                        <a href="{{ app(\App\Services\Guides::class)->url($footerGuideKey) }}" class="hover:text-ink">{{ __("guides.{$footerGuideKey}.short") }}</a>
+                    @endforeach
                 </div>
                 <div class="flex flex-col gap-2">
                     <a href="{{ route('login') }}" class="hover:text-ink">{{ __('Log in') }}</a>

@@ -11,8 +11,8 @@
 
 <x-layouts.public>
     <x-slot:head>
-        <script type="application/ld+json">
-            {!! json_encode([
+        @php
+            $structuredData = [
                 '@context' => 'https://schema.org',
                 '@graph' => [
                     [
@@ -43,7 +43,10 @@
                         ])->all(),
                     ],
                 ],
-            ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
+            ];
+        @endphp
+        <script type="application/ld+json">
+            {!! json_encode($structuredData, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
         </script>
     </x-slot:head>
 

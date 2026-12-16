@@ -26,6 +26,7 @@ class LocalizedPages
     public const PAGES = [
         'home', 'features', 'pricing',
         'calculators', 'salary-calculator', 'loan-calculator', 'home-loan-calculator', 'inflation-calculator',
+        'guides',
     ];
 
     /**
@@ -67,10 +68,20 @@ class LocalizedPages
     /**
      * Every language version of the current page, for hreflang links and the language switcher.
      *
+     * A guide lists only the languages it is written in.
+     *
      * @return array<string, string> locale => URL; empty when the page is not localized
      */
     public function alternates(): array
     {
+        $route = request()->route();
+
+        if ($route !== null && Str::afterLast((string) $route->getName(), '.') === 'guide') {
+            $key = app(Guides::class)->keyForSlug((string) $route->parameter('slug'));
+
+            return $key === null ? [] : app(Guides::class)->alternates($key);
+        }
+
         $page = $this->currentPage();
 
         if ($page === null) {
